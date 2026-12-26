@@ -37,9 +37,11 @@ function NavContent({
   pathname,
   menuOpen,
   subOpen,
+  subDismissed,
   onToggleMenu,
   onCloseMenu,
-  onToggleSub,
+  onSubItemClick,
+  onSubMouseLeave,
   onSubLinkClick,
   navRef,
   subRef,
@@ -54,8 +56,9 @@ function NavContent({
 
       <nav className={`menu${menuOpen ? " open" : ""}`} id={menuId} aria-label="Main">
         <div
-          className={`has-sub${subOpen ? " open" : ""}${aboutActive ? " active" : ""}`}
+          className={`has-sub${subOpen ? " open" : ""}${subDismissed ? " sub-dismissed" : ""}${aboutActive ? " active" : ""}`}
           ref={subRef}
+          onMouseLeave={onSubMouseLeave}
         >
           <Link
             href="/about-us"
@@ -72,7 +75,7 @@ function NavContent({
           <ul className="submenu">
             {ABOUT_SUBMENU.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} onClick={onCloseMenu}>
+                <Link href={item.href} onClick={onSubItemClick}>
                   {item.label}
                 </Link>
               </li>
@@ -129,9 +132,11 @@ export default function Navbar() {
 
   const [openMenuPath, setOpenMenuPath] = useState(null);
   const [openSubPath, setOpenSubPath] = useState(null);
+  const [primarySubDismissed, setPrimarySubDismissed] = useState(false);
   const [stickyVisible, setStickyVisible] = useState(false);
   const [stickyMenuPath, setStickyMenuPath] = useState(null);
   const [stickySubPath, setStickySubPath] = useState(null);
+  const [stickySubDismissed, setStickySubDismissed] = useState(false);
 
   const menuOpen = openMenuPath === pathname;
   const subOpen = openSubPath === pathname;
@@ -255,14 +260,38 @@ export default function Navbar() {
     if (isTouchNav()) {
       e.preventDefault();
       setSubOpen((prev) => !prev);
+      return;
     }
+    e.currentTarget.blur();
+    setPrimarySubDismissed(true);
+    setSubOpen(false);
+    setMenuOpen(false);
   };
 
   const handleStickySubClick = (e) => {
     if (isTouchNav()) {
       e.preventDefault();
       setStickySubOpen((prev) => !prev);
+      return;
     }
+    e.currentTarget.blur();
+    setStickySubDismissed(true);
+    setStickySubOpen(false);
+    setStickyMenuOpen(false);
+  };
+
+  const handlePrimarySubItemClick = (e) => {
+    e.currentTarget.blur();
+    setPrimarySubDismissed(true);
+    setSubOpen(false);
+    setMenuOpen(false);
+  };
+
+  const handleStickySubItemClick = (e) => {
+    e.currentTarget.blur();
+    setStickySubDismissed(true);
+    setStickySubOpen(false);
+    setStickyMenuOpen(false);
   };
 
   const handlePrimaryToggleMenu = () => {
@@ -289,12 +318,14 @@ export default function Navbar() {
           pathname={pathname}
           menuOpen={menuOpen}
           subOpen={subOpen}
+          subDismissed={primarySubDismissed}
           onToggleMenu={handlePrimaryToggleMenu}
           onCloseMenu={() => {
             setMenuOpen(false);
             setSubOpen(false);
           }}
-          onToggleSub={() => setSubOpen((prev) => !prev)}
+          onSubItemClick={handlePrimarySubItemClick}
+          onSubMouseLeave={() => setPrimarySubDismissed(false)}
           onSubLinkClick={handlePrimarySubClick}
           navRef={primaryNavRef}
           subRef={primarySubRef}
@@ -307,12 +338,14 @@ export default function Navbar() {
           pathname={pathname}
           menuOpen={stickyMenuOpen}
           subOpen={stickySubOpen}
+          subDismissed={stickySubDismissed}
           onToggleMenu={handleStickyToggleMenu}
           onCloseMenu={() => {
             setStickyMenuOpen(false);
             setStickySubOpen(false);
           }}
-          onToggleSub={() => setStickySubOpen((prev) => !prev)}
+          onSubItemClick={handleStickySubItemClick}
+          onSubMouseLeave={() => setStickySubDismissed(false)}
           onSubLinkClick={handleStickySubClick}
           subRef={stickySubRef}
         />

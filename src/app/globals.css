@@ -1001,16 +1001,17 @@ footer svg,
 }
 
 @media (min-width: 1001px) {
-  .has-sub:hover .submenu,
-  .has-sub:focus-within .submenu,
+  .has-sub:not(.sub-dismissed):hover .submenu,
+  .has-sub:not(.sub-dismissed):focus-within .submenu,
   .has-sub.open .submenu {
     opacity: 1;
     visibility: visible;
     transform: none;
   }
 
-  .has-sub:hover .sub-toggle svg,
-  .has-sub:focus-within .sub-toggle svg {
+  .has-sub:not(.sub-dismissed):hover .sub-toggle svg,
+  .has-sub:not(.sub-dismissed):focus-within .sub-toggle svg,
+  .has-sub.open .sub-toggle svg {
     transform: rotate(180deg);
   }
 }
@@ -1563,5 +1564,50 @@ footer .logo em {
   .sm-grid,
   .sm-projects {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ================= TOP ROUTE PROGRESS BAR ================= */
+.top-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 10001;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.top-progress-bar.is-loading,
+.top-progress-bar.is-completing {
+  opacity: 1;
+}
+
+.top-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--blue2), #4fb6f0);
+  box-shadow: 0 0 8px rgba(79, 182, 240, 0.55);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.top-progress-bar.is-loading .top-progress-fill {
+  transform: scaleX(0.85);
+  transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.top-progress-bar.is-completing .top-progress-fill {
+  transform: scaleX(1);
+  transition: transform 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-progress-bar,
+  .top-progress-bar.is-loading .top-progress-fill,
+  .top-progress-bar.is-completing .top-progress-fill {
+    transition: none;
   }
 }

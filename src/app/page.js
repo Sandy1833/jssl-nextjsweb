@@ -4,6 +4,7 @@ import RotatingTag from "@/components/RotatingTag";
 import HorizontalSlider from "@/components/HorizontalSlider";
 import ImpactStats from "@/components/ImpactStats";
 import ClientsMarquee from "@/components/ClientsMarquee";
+import { getClientLogos } from "@/lib/clients";
 import "./home.css";
 
 const HERO_STATS = [
@@ -105,15 +106,9 @@ const IMPACT_ITEMS = [
   },
 ];
 
-const CLIENT_LOGOS = [
-  { src: "/images/cl-godrej.jpg", alt: "Godrej", className: "godrej" },
-  { src: "/images/cl-itc.jpg", alt: "ITC", className: "india" },
-  { src: "/images/cl-p-and-g.jpg", alt: "Procter & Gamble", className: "pg" },
-  { src: "/images/cl-shapoorji-pallonji.jpg", alt: "Shapoorji Pallonji", className: "siemens" },
-  { src: "/images/cl-reliance.jpg", alt: "Reliance", className: "siemens" },
-];
-
 export default function HomePage() {
+  const clientLogos = getClientLogos();
+
   return (
     <>
       {/* HERO */}
@@ -254,7 +249,7 @@ export default function HomePage() {
             OUR ESTEEMED CLIENTS
           </ScrollReveal>
           <ScrollReveal system="hm" variant="zoom" delay={0.15} cleanupAfterReveal>
-            <ClientsMarquee items={CLIENT_LOGOS} />
+            <ClientsMarquee items={clientLogos} />
           </ScrollReveal>
         </div>
       </section>

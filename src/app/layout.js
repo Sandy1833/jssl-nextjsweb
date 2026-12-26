@@ -1,4 +1,5 @@
 import { Roboto } from "next/font/google";
+import TopProgressBar from "@/components/TopProgressBar";
 import PageLoader from "@/components/PageLoader";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -24,6 +25,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={roboto.variable}>
       <body>
+        <TopProgressBar />
         <PageLoader />
         <Navbar />
         <main>{children}</main>

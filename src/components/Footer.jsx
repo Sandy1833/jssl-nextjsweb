@@ -18,7 +18,10 @@ export default function Footer() {
             <br />
             L.B.S. MARG, KURLA (WEST), MUMBAI - 400070.
           </address>
-          <p>CONTACT: + 91 2267317000 &nbsp;|&nbsp; EMAIL: INFO@JSSL.IN</p>
+          <p>
+            CONTACT: <a href="tel:+912267317000">+ 91 2267317000</a> &nbsp;|&nbsp; EMAIL:{" "}
+            <a href="mailto:info@jssl.in">INFO@JSSL.IN</a>
+          </p>
         </div>
 
         <nav className="fcols" aria-label="Footer">
