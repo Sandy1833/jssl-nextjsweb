@@ -1,0 +1,249 @@
+/* Careers dynamic job application page styles (per Section 6.2 reference screenshot) */
+
+.ja-page {
+  padding: clamp(120px, 11vw, 150px) 0 clamp(70px, 8vw, 120px);
+  background: #fff;
+}
+
+.ja-page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e4e8f0;
+}
+
+.ja-page-head h1 {
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 700;
+  color: #243375;
+  line-height: 1.2;
+}
+
+.ja-page-head p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #555;
+}
+
+.ja-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #222;
+  padding-top: 8px;
+  transition: color 0.2s;
+}
+
+.ja-back:hover {
+  color: var(--blue);
+}
+
+.ja-back svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ja-wrap {
+  max-width: 980px;
+}
+
+.ja-intro {
+  margin-bottom: 24px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #222;
+}
+
+.ja-alert {
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.ja-alert.success {
+  background: #eaf7ef;
+  border: 1px solid #8fd1a6;
+  color: #165e2d;
+}
+
+.ja-alert.error {
+  background: #fdf0f0;
+  border: 1px solid #e8a4a4;
+  color: #9e1c1c;
+}
+
+.ja-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+}
+
+.ja-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ja-field label {
+  font-size: 14.5px;
+  font-weight: 400;
+  color: #222;
+}
+
+.ja-field input,
+.ja-field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #cfcfcf;
+  border-radius: 2px;
+  background: #fff;
+  font: inherit;
+  font-size: 14.5px;
+  color: #222;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ja-field input:focus,
+.ja-field select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px rgba(44, 62, 163, 0.12);
+}
+
+.ja-field input[aria-invalid="true"],
+.ja-field select[aria-invalid="true"] {
+  border-color: #d93025;
+}
+
+.ja-field input.ja-readonly {
+  background: #f8f9fc;
+  color: #444;
+  cursor: default;
+}
+
+.ja-file-row {
+  margin-top: 18px;
+  max-width: 476px;
+}
+
+.ja-field input[type="file"] {
+  height: auto;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.ja-hint {
+  font-size: 12.5px;
+  color: #333;
+}
+
+.ja-err {
+  font-size: 12.5px;
+  color: #c5221f;
+}
+
+.ja-captcha-block {
+  margin-top: 22px;
+}
+
+.ja-captcha-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.ja-captcha-img-box {
+  width: 160px;
+  height: 46px;
+  border: 1px solid #e2e2e2;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ja-captcha-img-box img {
+  display: block;
+  width: 160px;
+  height: 46px;
+}
+
+.ja-captcha-loading {
+  font-size: 12.5px;
+  color: #666;
+}
+
+.ja-captcha-input {
+  width: 140px !important;
+  height: 42px !important;
+  text-align: center;
+}
+
+.ja-captcha-refresh {
+  font-size: 14px;
+  color: #222;
+}
+
+.ja-refresh-btn {
+  color: #2b45b0;
+  text-decoration: underline;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ja-refresh-btn:hover {
+  color: #162a7a;
+}
+
+.ja-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.ja-btn {
+  padding: 10px 26px;
+  background: #243375;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 500;
+  border-radius: 2px;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.ja-btn:hover:not(:disabled) {
+  background: #1a265c;
+}
+
+.ja-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .ja-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ja-file-row {
+    max-width: 100%;
+  }
+}

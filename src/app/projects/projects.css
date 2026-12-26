@@ -1,0 +1,345 @@
+/* Projects page styles migrated from legacy-html/style.css */
+
+.pj {
+  position: relative;
+  color: #fff;
+  padding: clamp(50px, 8.7vw, 126px) 0 clamp(50px, 8vw, 117px);
+  background-size: cover;
+  background-position: center;
+}
+
+.pj::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26, 42, 128, 0.92), rgba(20, 33, 110, 0.95));
+}
+
+.pj-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 3vw, 50px);
+  justify-items: center;
+}
+
+.pj-intro {
+  font-size: clamp(16px, 1.5vw, 24px);
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* 4 expanding panels */
+.pj-tabs {
+  display: flex;
+  width: 65%;
+  gap: clamp(12px, 1.4vw, 20px);
+  height: clamp(440px, 38vw, 545px);
+}
+
+.pj-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.pj-tabs.has-open .pj-tab.open {
+  flex-grow: 8;
+}
+
+/* collapsed state: image + vertical title */
+.pj-img {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.3s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.5s ease;
+}
+
+.pj-tab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(26, 42, 128, 0.42), rgba(20, 33, 110, 0.55));
+  transition: opacity 0.5s;
+}
+
+.pj-tab:hover .pj-img {
+  transform: scale(1.07);
+}
+
+.pj-tab:hover {
+  transform: scale(1.03);
+}
+
+.pj-head {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.4s ease;
+}
+
+.pj-head:focus-visible {
+  outline: 3px solid #1ea0e6;
+  outline-offset: -3px;
+}
+
+.pj-head > span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: clamp(16px, 1.5vw, 19px);
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+.pj-out {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  transition: background 0.3s, color 0.3s;
+}
+
+.pj-out svg {
+  width: 16px;
+  stroke-width: 2;
+}
+
+.pj-ext:hover .pj-out {
+  background: #fff;
+  color: #2b3fa5;
+}
+
+.pj-tab.open .pj-img,
+.pj-tab.open::after {
+  opacity: 0;
+}
+
+.pj-tab.open .pj-head {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* expanded state: heading + 2-column scrollable grid */
+.pj-list {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  color: #222;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s 0.3s;
+}
+
+.pj-tab.open .pj-list {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.55s ease 0.35s, visibility 0s 0.35s;
+}
+
+.pj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(18px, 2vw, 28px) clamp(18px, 2.4vw, 34px) 6px clamp(18px, 2vw, 28px);
+}
+
+.pj-top h2 {
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #2b3a80;
+}
+
+.pj-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #2b3a80;
+  border-radius: 50%;
+  color: #2b3a80;
+  transition: background 0.3s, color 0.3s, transform 0.4s;
+}
+
+.pj-close svg {
+  width: 16px;
+  stroke-width: 2;
+}
+
+.pj-close:hover {
+  background: #2b3a80;
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.pj-cards {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 2.4vw, 34px) clamp(26px, 3vw, 44px);
+  align-content: start;
+  padding: 14px clamp(22px, 2.6vw, 38px) 34px clamp(18px, 2vw, 28px);
+  scrollbar-width: thin;
+  scrollbar-color: #2b3a80 #e6e9f5;
+}
+
+.pj-cards::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pj-cards::-webkit-scrollbar-track {
+  background: #e6e9f5;
+  border-radius: 3px;
+}
+
+.pj-cards::-webkit-scrollbar-thumb {
+  background: #2b3a80;
+  border-radius: 3px;
+}
+
+.pj-card {
+  display: block;
+  min-width: 0;
+}
+
+.pj-pic {
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: #e9ecf5;
+  border: 1px solid #e4e4e4;
+  box-shadow: 10px 10px 0 #c9cedc;
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.pj-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pj-card:hover .pj-pic {
+  transform: translate(5px, 5px);
+  box-shadow: 5px 5px 0 #c9cedc;
+}
+
+.pj-card h3 {
+  margin-top: clamp(18px, 1.7vw, 24px);
+  font-size: clamp(13px, 1.05vw, 15.5px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #e2222d;
+}
+
+.pj-card:hover h3 {
+  text-decoration: underline;
+}
+
+.pj-card p {
+  margin-top: 4px;
+  font-size: clamp(12.5px, 0.95vw, 14px);
+  color: #222;
+}
+
+.pj-tab.open .pj-card {
+  animation: pjIn 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: calc(min(var(--i), 7) * 70ms + 0.45s);
+}
+
+@keyframes pjIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-tab,
+  .pj-img,
+  .pj-list {
+    transition: none;
+  }
+
+  .pj-tab.open .pj-card {
+    animation: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .pj-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pj-tabs {
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+  }
+
+  .pj-tab {
+    flex: none;
+    height: 84px;
+    transition: height 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .pj-tabs.has-open .pj-tab.open {
+    height: min(640px, 85vh);
+  }
+
+  .pj-head > span {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 15px;
+  }
+
+  .pj-out {
+    top: 50%;
+    left: auto;
+    right: 16px;
+    margin: -15px 0 0;
+  }
+
+  .pj-cards {
+    grid-template-columns: 1fr;
+    padding-right: 22px;
+  }
+}
+
+@media (min-width: 560px) and (max-width: 800px) {
+  .pj-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}

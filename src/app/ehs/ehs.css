@@ -1,0 +1,154 @@
+/* EHS page styles migrated from legacy-html/style.css */
+
+.eh-intro {
+  padding: clamp(60px, 7vw, 100px) 0 clamp(70px, 8vw, 120px);
+}
+
+.eh-intro p {
+  max-width: 1080px;
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.6;
+  font-weight: 400;
+  color: #222;
+}
+
+.eh-intro strong {
+  font-weight: 500;
+}
+
+/* procedures banner */
+.eh-proc {
+  position: relative;
+  color: #fff;
+  min-height: clamp(320px, 33vw, 480px);
+  display: flex;
+  align-items: center;
+  padding: 60px 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.eh-proc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(43, 69, 176, 0.88);
+}
+
+.eh-proc .wrap {
+  position: relative;
+}
+
+.eh-proc p {
+  margin-top: 16px;
+  max-width: 620px;
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.5;
+  font-weight: 400;
+  color: #e6ebff;
+}
+
+/* controls list */
+.eh-list {
+  padding: clamp(50px, 6vw, 90px) 0 clamp(50px, 6vw, 90px);
+}
+
+.eh-list ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 37px;
+}
+
+.eh-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4vw, 60px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.eh-ico {
+  flex: 0 0 80px;
+  height: 80px;
+  border-radius: 10px;
+  background: #dbe6fc;
+  display: grid;
+  place-items: center;
+  transition: background 0.4s, transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.eh-ico img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.eh-row:hover .eh-ico {
+  background: #c8d9fb;
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.eh-row p {
+  max-width: 860px;
+  font-size: clamp(15px, 1vw, 16.5px);
+  line-height: 1.5;
+  color: #777;
+  font-weight: 400;
+}
+
+/* safety training gallery */
+.eh-safety {
+  padding: clamp(50px, 5vw, 70px) 0 clamp(80px, 9vw, 170px);
+}
+
+.eh-gal {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 28px);
+  margin-top: 50px;
+}
+
+.eh-g {
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 182 / 168;
+  transition: opacity 0.9s ease, transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.5s;
+}
+
+.eh-g img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.eh-g.in:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 36px rgba(43, 63, 165, 0.2);
+}
+
+.eh-g:hover img {
+  transform: scale(1.08);
+}
+
+@media (max-width: 800px) {
+  .eh-ico {
+    flex-basis: 60px;
+    height: 60px;
+  }
+
+  .eh-gal {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+
+  .eh-g {
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 520px) {
+  .eh-gal {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,351 @@
+/* Investor Information page styles migrated from legacy-html/style.css */
+
+.iv-intro {
+  padding: clamp(60px, 12vw, 173px) 0 clamp(60px, 12vw, 175px);
+}
+
+.iv-intro p {
+  max-width: 1110px;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.5;
+  font-weight: 400;
+  color: #555;
+}
+
+/* accordions */
+.iv {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.2vw, 32px);
+  padding-bottom: clamp(24px, 2.6vw, 38px);
+}
+
+.iv-item {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background-color: #2447d0;
+}
+
+.iv-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(30, 52, 180, 0.96) 0 38%, rgba(40, 70, 210, 0.6) 100%);
+}
+
+.iv-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(34, 72, 212, 0.9);
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.iv-item.open::after {
+  opacity: 0.7;
+}
+
+.iv-head,
+.iv-body {
+  position: relative;
+  z-index: 1;
+}
+
+.iv-head {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: clamp(20px, 2vw, 29px) 0;
+  transition: padding 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.iv-head:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+.iv-title {
+  display: block;
+  padding-left: clamp(0px, 9.6vw, 138px);
+  font-size: clamp(15px, 1.55vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.2;
+  transition: font-size 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    letter-spacing 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    padding-left 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.iv-item.open .iv-head {
+  padding: clamp(40px, 5.4vw, 78px) 0 0;
+}
+
+.iv-item.open .iv-title {
+  font-size: clamp(26px, 2.9vw, 40px);
+  letter-spacing: 0.02em;
+}
+
+.iv-item:not(.open) .iv-head:hover .iv-title {
+  letter-spacing: 0.27em;
+}
+
+/* plus / minus */
+.iv-plus {
+  position: absolute;
+  left: 76%;
+  top: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  transition: top 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.iv-plus::before,
+.iv-plus::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 2px;
+  background: #fff;
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.iv-plus::after {
+  transform: rotate(90deg);
+}
+
+.iv-item.open .iv-plus {
+  top: clamp(52px, 6.4vw, 92px);
+}
+
+.iv-item.open .iv-plus::after {
+  transform: rotate(0);
+}
+
+/* body */
+.iv-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s 0.7s;
+}
+
+.iv-item.open .iv-body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s;
+}
+
+.iv-in {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.iv-in .wrap {
+  padding: clamp(28px, 4vw, 58px) 0 clamp(36px, 4.4vw, 62px);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.iv-item.open .iv-in .wrap {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+
+/* slider */
+.iv-stage {
+  position: relative;
+  padding: 0 clamp(44px, 5vw, 66px);
+}
+
+.ab-slider.iv-slider {
+  --per: 4;
+  --gap: clamp(18px, 4.4vw, 63px);
+}
+
+.iv-arrow {
+  position: absolute;
+  top: 28%;
+  z-index: 2;
+  width: 44px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.iv-arrow svg {
+  width: 30px;
+  stroke-width: 1.5;
+}
+
+.iv-arrow.prev {
+  left: 0;
+}
+
+.iv-arrow.next {
+  right: 0;
+}
+
+.iv-arrow.prev:hover {
+  transform: translateX(-4px);
+}
+
+.iv-arrow.next:hover {
+  transform: translateX(4px);
+}
+
+.iv-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* report cards */
+.iv-card {
+  display: block;
+  color: #fff;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.iv-card:hover,
+.iv-card:focus-visible {
+  transform: translateY(-6px);
+  outline: none;
+}
+
+.iv-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 224 / 293;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.iv-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.iv-card:hover .iv-cover img {
+  transform: scale(1.06);
+}
+
+.iv-ov {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(20, 35, 130, 0.72);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.iv-ov svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iv-card:hover .iv-ov,
+.iv-card:focus-visible .iv-ov {
+  opacity: 1;
+}
+
+.iv-card b {
+  display: block;
+  margin-top: clamp(14px, 1.8vw, 26px);
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.iv-card small {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(12px, 0.95vw, 13px);
+  font-weight: 300;
+}
+
+@media (hover: none) {
+  .iv-ov {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  .ab-slider.iv-slider {
+    --per: 3;
+    --gap: clamp(16px, 3vw, 30px);
+  }
+}
+
+@media (max-width: 640px) {
+  .ab-slider.iv-slider {
+    --per: 2;
+    --gap: 16px;
+  }
+
+  .iv-plus {
+    left: auto;
+    right: 20px;
+  }
+
+  .iv-title {
+    padding-left: 0;
+    padding-right: 50px;
+    letter-spacing: 0.14em;
+  }
+
+  .iv-item.open .iv-title {
+    padding-left: 4px;
+  }
+
+  .iv-item:not(.open) .iv-head:hover .iv-title {
+    letter-spacing: 0.14em;
+  }
+
+  .iv-stage {
+    padding: 0 36px;
+  }
+
+  .iv-arrow {
+    width: 34px;
+  }
+}
+
+@media (max-width: 420px) {
+  .ab-slider.iv-slider {
+    --per: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iv-head,
+  .iv-title,
+  .iv-body,
+  .iv-in .wrap,
+  .iv-plus {
+    transition: none;
+  }
+}

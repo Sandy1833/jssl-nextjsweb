@@ -1,0 +1,465 @@
+/* Manufacturing page styles migrated from legacy-html/style.css */
+
+.mf-intro {
+  padding: clamp(60px, 11vw, 175px) 0 clamp(60px, 12vw, 190px);
+}
+
+.mf-intro p {
+  max-width: 1080px;
+  font-size: clamp(16px, 1.1vw, 17px);
+  line-height: 1.6;
+  font-weight: 400;
+  color: #222;
+}
+
+/* blue image bands */
+.mf-band {
+  position: relative;
+  color: #fff;
+  min-height: clamp(200px, 23.7vw, 342px);
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+}
+
+.mf-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 22, 71, 0.9) 0%, rgba(43, 69, 176, 0.8) 100%);
+}
+
+.mf-band .wrap {
+  position: relative;
+}
+
+.mf-band h2 {
+  font-size: clamp(32px, 3.4vw, 50px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/* image card + text */
+.mf-block {
+  padding: clamp(40px, 5.2vw, 75px) 0 clamp(50px, 7.8vw, 112px);
+}
+
+.mf-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 1142 / 595;
+  border-radius: 18px;
+  overflow: hidden;
+  color: #fff;
+}
+
+.mf-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.mf-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.6));
+}
+
+.mf-card:hover img {
+  transform: scale(1.05);
+}
+
+.mf-card h3 {
+  position: absolute;
+  z-index: 1;
+  left: clamp(18px, 3.5vw, 50px);
+  bottom: clamp(16px, 2.6vw, 38px);
+  font-size: clamp(13px, 1.35vw, 19px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.4px;
+}
+
+.mf-p {
+  margin-top: clamp(20px, 2.4vw, 34px);
+  max-width: 1140px;
+  font-size: clamp(16px, 1.05vw, 18px);
+  line-height: 1.6;
+  font-weight: 400;
+  color: #222;
+}
+
+.mf-more {
+  display: inline-block;
+  position: relative;
+  margin-top: 22px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  color: #2b3fa5;
+}
+
+.mf-more::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 1px;
+  background: #2b3fa5;
+  transition: width 0.35s;
+}
+
+.mf-more:hover::after {
+  width: 100%;
+}
+
+/* capabilities at a glance */
+.gl {
+  background: #eaf0fd;
+  padding: clamp(40px, 3.8vw, 55px) 0 clamp(50px, 5.6vw, 80px);
+}
+
+.gl h2 {
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #2b3fa5;
+}
+
+.gl-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 1.9vw, 27px);
+  margin-top: clamp(24px, 2.4vw, 34px);
+}
+
+.gl-card {
+  background: #fff;
+  border-radius: 6px;
+  min-height: clamp(150px, 13.3vw, 192px);
+  padding: clamp(14px, 1.6vw, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  color: #2b3fa5;
+  transition: opacity 0.9s ease, transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.45s;
+}
+
+.gl-card.in:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(43, 63, 165, 0.16);
+}
+
+.gl-card img {
+  width: clamp(65px, 4.8vw, 64px);
+  height: clamp(65px, 4.8vw, 64px);
+  object-fit: contain;
+  margin-bottom: auto;
+}
+
+.gl-v {
+  font-size: clamp(18px, 1.65vw, 24px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.gl-v small {
+  font-size: 0.55em;
+  font-weight: 700;
+}
+
+.gl-card > small {
+  font-size: clamp(12.5px, 0.85vw, 12px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* process gallery strip */
+.mf-gal .mf-arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: 22px;
+  margin-bottom: 16px;
+}
+
+.mf-gal .ab-gwrap {
+  margin-top: 0;
+}
+
+.mf-gal .ab-gitem {
+  height: clamp(260px, 32vw, 460px);
+}
+
+.mf-gal .ab-gcap {
+  text-transform: uppercase;
+}
+
+/* certifications & approvals */
+.fb {
+  background: #243d9e;
+  color: #fff;
+  padding: clamp(60px, 9vw, 130px) 0 clamp(70px, 10.5vw, 150px);
+}
+
+.fb h2 {
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: 500;
+}
+
+.mf-stage {
+  position: relative;
+  margin-top: clamp(28px, 3.5vw, 50px);
+}
+
+.ab-slider.ex-slider {
+  --per: 4;
+  --gap: 14px;
+}
+
+.ex-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.ex-arrow svg {
+  width: 30px;
+  stroke-width: 1.5;
+}
+
+.ex-arrow.prev {
+  left: -64px;
+}
+
+.ex-arrow.next {
+  right: -64px;
+}
+
+.ex-arrow.prev:hover {
+  transform: translateY(-50%) translateX(-4px);
+}
+
+.ex-arrow.next:hover {
+  transform: translateY(-50%) translateX(4px);
+}
+
+.ex-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+.fb-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  background: none;
+  color: #fff;
+  text-align: center;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.fb-card:hover,
+.fb-card:focus-visible {
+  background: none;
+  color: #fff;
+  transform: translateY(-6px);
+}
+
+.fb-card:focus-visible {
+  outline: 2px solid #1ea0e6;
+  outline-offset: 4px;
+}
+
+.fb-pic {
+  position: relative;
+  display: block;
+  aspect-ratio: 7 / 10;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.fb-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 1s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.fb-card:hover .fb-pic img {
+  transform: scale(1.05);
+}
+
+.fb-card b {
+  margin-top: 16px;
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 500;
+}
+
+#fb {
+  padding: 10px 0;
+}
+
+.fb-card .fb-zoom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(20, 35, 110, 0.68);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.fb-card .fb-zoom svg {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: scale(0.8);
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.fb-card .fb-zoom em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.fb-card:hover .fb-zoom,
+.fb-card:focus-visible .fb-zoom {
+  opacity: 1;
+}
+
+.fb-card:hover .fb-zoom svg,
+.fb-card:focus-visible .fb-zoom svg {
+  transform: scale(1);
+}
+
+@media (hover: none) {
+  .fb-card .fb-zoom {
+    inset: auto 10px 10px auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(36, 61, 158, 0.9);
+    opacity: 1;
+  }
+
+  .fb-card .fb-zoom svg {
+    width: 20px;
+    height: 20px;
+    transform: none;
+  }
+
+  .fb-card .fb-zoom em {
+    display: none;
+  }
+}
+
+.fb-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: clamp(13px, 1.05vw, 15px);
+  font-weight: 400;
+  color: #cfd8ff;
+}
+
+.fb-hint svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+@media (max-width: 1320px) {
+  .ex-arrow {
+    width: 36px;
+    height: 56px;
+    background: rgba(36, 61, 158, 0.85);
+  }
+
+  .ex-arrow.prev {
+    left: -6px;
+  }
+
+  .ex-arrow.next {
+    right: -6px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .ab-slider.ex-slider {
+    --per: 3;
+  }
+
+  .mf-gal .ab-gitem {
+    flex-basis: 34%;
+  }
+}
+
+@media (max-width: 900px) {
+  .gl-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mf-card {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 760px) {
+  .ab-slider.ex-slider {
+    --per: 2;
+    --gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mf-gal .ab-gitem {
+    flex-basis: 60%;
+  }
+
+  .mf-gal .ab-gcap {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ab-slider.ex-slider {
+    --per: 1;
+  }
+}

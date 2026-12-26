@@ -1,0 +1,121 @@
+/* RDSO Vendor Approval page styles */
+
+.rdso-page {
+  padding: clamp(120px, 12vw, 150px) 0 clamp(70px, 8vw, 120px);
+  background: #fff;
+}
+
+.rdso-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+
+.rdso-title {
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.rdso-sub {
+  margin-top: 8px;
+  font-size: clamp(15px, 1.15vw, 17px);
+  color: var(--ink);
+  line-height: 1.5;
+  max-width: 680px;
+}
+
+.rdso-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: #222;
+  text-transform: uppercase;
+  padding-top: 8px;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.rdso-back:hover {
+  color: var(--blue);
+}
+
+.rdso-back svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rdso-viewer {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+/* Reused .pd-frame / .pd-img / .pd-zoom styles for ProjectDetailImage */
+.rdso-viewer .pd-frame {
+  position: relative;
+  border: 1px solid #d9dfe9;
+  border-radius: 6px;
+  background: #fff;
+  padding: clamp(18px, 2.8vw, 36px);
+  box-shadow: 0 12px 32px rgba(10, 22, 71, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rdso-viewer .pd-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 760px;
+  object-fit: contain;
+}
+
+.rdso-viewer .pd-zoom {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 4px 0 5px 0;
+  transition: background 0.25s;
+}
+
+.rdso-viewer .pd-zoom:hover,
+.rdso-viewer .pd-zoom:focus-visible {
+  background: #1ea0e6;
+  outline: none;
+}
+
+.rdso-viewer .pd-zoom svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rdso-hint {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink);
+}

@@ -1,0 +1,60 @@
+/* Fabrication page styles migrated from legacy-html/style.css */
+
+.fa-intro {
+  padding: clamp(60px, 13vw, 192px) 0 clamp(60px, 10vw, 148px);
+}
+
+.fa-intro p {
+  max-width: 1040px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.55;
+  font-weight: 400;
+  color: #222;
+}
+
+.fa-split {
+  padding: clamp(24px, 2.6vw, 37px) 0;
+}
+
+.fa-split .eh-h {
+  font-size: clamp(26px, 2.65vw, 38px);
+  line-height: 1.25;
+  margin-top: -4px;
+}
+
+.fa-split .eh-img {
+  aspect-ratio: 3 / 2;
+  box-shadow: none;
+  border-radius: clamp(14px, 1.4vw, 20px);
+}
+
+.fa-p {
+  margin-top: clamp(14px, 1.6vw, 22px);
+  max-width: 640px;
+}
+
+.fa-p p {
+  font-size: clamp(16px, 1.05vw, 18px);
+  line-height: 1.6;
+  font-weight: 400;
+  color: #777;
+}
+
+.fa-p p + p {
+  margin-top: 8px;
+}
+
+.fa-split.rev .fa-p {
+  max-width: 660px;
+}
+
+@media (min-width: 801px) {
+  .fa-split .eh-grid {
+    grid-template-columns: 58% 39%;
+    align-items: start;
+  }
+
+  .fa-split.rev .eh-grid {
+    grid-template-columns: 39% 58%;
+  }
+}

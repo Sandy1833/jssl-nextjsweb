@@ -1,0 +1,98 @@
+/* CSR page styles migrated from legacy-html/style.css */
+
+.cs-intro {
+  padding: clamp(50px, 5vw, 70px) 0 clamp(50px, 5.5vw, 80px);
+}
+
+.cs-intro p {
+  max-width: 1080px;
+  font-weight: 400;
+  font-size: clamp(16px, 1.1vw, 18px);
+  line-height: 1.6;
+  color: #222;
+}
+
+/* square images, narrower than on EHS */
+.cs-split .eh-img {
+  aspect-ratio: 1;
+}
+
+@media (min-width: 801px) {
+  .cs-split .eh-grid {
+    grid-template-columns: 60% 33%;
+  }
+
+  .cs-split.rev .eh-grid {
+    grid-template-columns: 33% 61%;
+  }
+}
+
+/* policy details */
+.cs-pol {
+  padding: clamp(40px, 4vw, 60px) 0 clamp(70px, 8vw, 120px);
+}
+
+.cs-item {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  padding: 30px 0;
+}
+
+.cs-item + .cs-item {
+  border-top: 1px solid #d3d3d3;
+}
+
+.cs-h {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-right: 24px;
+}
+
+.cs-h img {
+  flex: 0 0 40px;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.cs-item:hover .cs-h img {
+  transform: scale(1.08);
+}
+
+.cs-h h3 {
+  font-size: clamp(15px, 1.25vw, 18px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #2b3fa5;
+  padding-top: 2px;
+}
+
+.cs-b {
+  border-left: 1px solid #cfcfcf;
+  padding-left: clamp(14px, 1.6vw, 24px);
+}
+
+.cs-b p {
+  font-size: clamp(13.5px, 0.85vw, 14.5px);
+  line-height: 1.7;
+  color: #777;
+  font-weight: 400;
+}
+
+.cs-b p + p {
+  margin-top: 6px;
+}
+
+@media (max-width: 800px) {
+  .cs-item {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cs-b {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
