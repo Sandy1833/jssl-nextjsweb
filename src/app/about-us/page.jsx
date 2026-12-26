@@ -4,8 +4,9 @@ import CountUpStat from "@/components/CountUpStat";
 import ValuePropositionSlider from "@/components/ValuePropositionSlider";
 import HorizontalSlider from "@/components/HorizontalSlider";
 import CsrTimeline from "@/components/CsrTimeline";
-import GalleryStrip from "@/components/GalleryStrip";
 import CertificateSlider from "@/components/CertificateSlider";
+import GalleryCategoryGrid from "@/components/GalleryCategoryGrid";
+import { getGalleryCategories } from "@/lib/gallery";
 import "./about-us.css";
 
 export const metadata = {
@@ -176,14 +177,6 @@ const EHS_CARDS = [
   { icon: "/ehs_ab/Audits (Blue).png", title: "Audits and Occupational Healthcare" },
 ];
 
-const GALLERY_ITEMS = [
-  { src: "/gallery/Gallery_1.jpg", alt: "JSSL facility and structure 1" },
-  { src: "/gallery/Gallery_2.jpg", alt: "JSSL facility and structure 2" },
-  { src: "/gallery/Gallery_3.jpg", alt: "JSSL facility and structure 3" },
-  { src: "/gallery/Gallery_4.jpg", alt: "JSSL facility and structure 4" },
-  { src: "/gallery/Gallery_6.jpg", alt: "JSSL facility and structure 5" },
-];
-
 function ArrowRightIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -201,6 +194,8 @@ function ArrowLineRightIcon() {
 }
 
 export default function AboutUsPage() {
+  const galleryCategories = getGalleryCategories();
+
   return (
     <>
       {/* HERO */}
@@ -500,8 +495,11 @@ export default function AboutUsPage() {
           <ScrollReveal as="p" className="ab-lead" system="rv">
             Explore the facilities, projects, people and community initiatives behind JSSL.
           </ScrollReveal>
+
+          <ScrollReveal system="rv" delay={0.12}>
+            <GalleryCategoryGrid categories={galleryCategories} />
+          </ScrollReveal>
         </div>
-        <GalleryStrip id="gstrip" items={GALLERY_ITEMS} />
       </section>
     </>
   );
