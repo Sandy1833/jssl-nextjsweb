@@ -5,6 +5,7 @@ import ValuePropositionSlider from "@/components/ValuePropositionSlider";
 import HorizontalSlider from "@/components/HorizontalSlider";
 import CsrTimeline from "@/components/CsrTimeline";
 import GalleryStrip from "@/components/GalleryStrip";
+import CertificateSlider from "@/components/CertificateSlider";
 import "./about-us.css";
 
 export const metadata = {
@@ -82,9 +83,81 @@ const TEAM_MEMBERS = [
 ];
 
 const AWARDS = [
-  { num: "01", title: "SAFETY\nRECOGNITION", subtitle: "Awards & Recognition", href: "#" },
-  { num: "02", title: "WORKPLACE\nRECOGNITION", subtitle: "Awards & Recognition", href: "#" },
-  { num: "03", title: "PROJECT\nRECOGNITION", subtitle: "Awards & Recognition", href: "#" },
+  {
+    src: "/awards/india-bulls_1.jpg",
+    fullSrc: "/awards/india-bulls_1.jpg",
+    title: "Indiabulls Appreciation",
+  },
+  {
+    src: "/awards/jsw-dolvi_1.jpg",
+    fullSrc: "/awards/jsw-dolvi_1.jpg",
+    title: "JSW Dolvi Achievement",
+  },
+  {
+    src: "/awards/kohinoor_1.jpg",
+    fullSrc: "/awards/kohinoor_1.jpg",
+    title: "Kohinoor Safe Man Hours",
+  },
+  {
+    src: "/awards/net-app_1.jpg",
+    fullSrc: "/awards/net-app_1.jpg",
+    title: "NetApp 1 Million Safe Man Hours",
+  },
+  {
+    src: "/awards/ohsai-2015_1.jpg",
+    fullSrc: "/awards/ohsai-2015_1.jpg",
+    title: "OHSAI 2015",
+  },
+  {
+    src: "/awards/ohsai-2016_1.jpg",
+    fullSrc: "/awards/ohsai-2016_1.jpg",
+    title: "OHSAI 2016",
+  },
+  {
+    src: "/awards/ohsai-2017_1.jpg",
+    fullSrc: "/awards/ohsai-2017_1.jpg",
+    title: "OHSAI 2017",
+  },
+  {
+    src: "/awards/opg_1.jpg",
+    fullSrc: "/awards/opg_1.jpg",
+    title: "OPG Appreciation",
+  },
+  {
+    src: "/awards/prestige-grp_1.jpg",
+    fullSrc: "/awards/prestige-grp_1.jpg",
+    title: "Prestige Group",
+  },
+  {
+    src: "/awards/reliance-idc_1.jpg",
+    fullSrc: "/awards/reliance-idc_1.jpg",
+    title: "Reliance IDC",
+  },
+  {
+    src: "/awards/reliance-tc_1.jpg",
+    fullSrc: "/awards/reliance-tc_1.jpg",
+    title: "Reliance TC",
+  },
+  {
+    src: "/awards/shimizu_1.jpg",
+    fullSrc: "/awards/shimizu_1.jpg",
+    title: "Shimizu Corporation",
+  },
+  {
+    src: "/awards/siemens-dgen_1.jpg",
+    fullSrc: "/awards/siemens-dgen_1.jpg",
+    title: "Siemens DGEN",
+  },
+  {
+    src: "/awards/times-ascent_1.jpg",
+    fullSrc: "/awards/times-ascent_1.jpg",
+    title: "Times Ascent",
+  },
+  {
+    src: "/awards/unimark-asian_1.jpg",
+    fullSrc: "/awards/unimark-asian_1.jpg",
+    title: "Unimark Asian",
+  },
 ];
 
 const CSR_ITEMS = [
@@ -293,32 +366,29 @@ export default function AboutUsPage() {
             &amp; Recognition
           </ScrollReveal>
           <ScrollReveal as="p" className="ab-teal" system="rv">
-            Recognition across safety, people and projects.
+            RECOGNITION ACROSS SAFETY, PEOPLE AND PROJECTS.
           </ScrollReveal>
           <ScrollReveal as="p" className="ab-lead" system="rv">
             JSSL has received awards and client commendations for safety, workplace excellence and
             project execution.
           </ScrollReveal>
-          <div className="aw-grid">
-            {AWARDS.map((award, idx) => (
-              <ScrollReveal
-                as="article"
-                key={award.num}
-                className="aw-card"
-                system="rv"
-                delay={idx * 0.12}
-              >
-                <b>{award.num}</b>
-                <h4 style={{ whiteSpace: "pre-line" }}>{award.title}</h4>
-                <small>{award.subtitle}</small>
-                <a href={award.href} className="dl" aria-label="Download">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 4v16M5 13l7 7 7-7M3 24h18" />
-                  </svg>
-                </a>
-              </ScrollReveal>
-            ))}
-          </div>
+
+          <ScrollReveal system="rv" delay={0.12}>
+            <CertificateSlider
+              showHeading={false}
+              items={AWARDS}
+              sliderId="awards-slider"
+              stageClassName="aw-stage"
+              sliderClassName="aw-slider"
+              arrowVariant="ex-arrow"
+              hintText="Click on an award to view it in full"
+              hintClassName="aw-hint"
+              cardClassName="aw-slide-card"
+              picClassName="aw-pic"
+              zoomClassName="aw-zoom"
+              ariaLabel="Award viewer"
+            />
+          </ScrollReveal>
         </div>
       </section>
 

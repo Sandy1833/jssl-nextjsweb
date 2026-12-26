@@ -389,88 +389,235 @@
   margin-top: 0;
 }
 
-/* awards */
-.ab-awards {
+/* awards (scoped to #awards so shared/manufacturing styles stay untouched) */
+#awards.ab-awards {
   position: relative;
   color: #fff;
-  padding: clamp(70px, 8vw, 105px) 0 clamp(80px, 9vw, 120px);
+  padding: clamp(64px, 7.5vw, 96px) 0 clamp(68px, 8vw, 108px);
   overflow: hidden;
-  background: radial-gradient(circle at 75% 20%, rgba(46, 70, 181, 0.55), transparent 55%),
-    linear-gradient(180deg, rgba(14, 26, 88, 0.85), rgba(26, 47, 148, 0.55)),
+  background: radial-gradient(circle at 75% 20%, rgba(46, 70, 181, 0.45), transparent 55%),
+    linear-gradient(180deg, rgba(14, 26, 88, 0.86), rgba(18, 34, 110, 0.72)),
     url('/award_banner.jpg') center / cover no-repeat;
 }
 
-.ab-awards .wrap {
+#awards .wrap {
   position: relative;
   z-index: 1;
 }
 
-.aw-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(24px, 5vw, 70px);
-  margin-top: 56px;
+#awards .ab-lead {
+  max-width: 400px;
+  color: rgba(255, 255, 255, 0.92);
 }
 
-.aw-card {
-  position: relative;
-  min-height: 200px;
-  padding: 18px 24px 22px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: linear-gradient(135deg, rgba(80, 118, 255, 0.85), rgba(40, 70, 200, 0.3)),
-    url('/trophy_picture.jpg') center / cover no-repeat;
-  transition: opacity 0.9s ease, transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.5s;
+#awards .aw-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: clamp(13px, 1vw, 15px);
+  font-weight: 300;
+  color: rgba(215, 226, 255, 0.92);
 }
 
-.aw-card.in:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
-}
-
-.aw-card b {
-  display: block;
-  font-size: clamp(44px, 4.2vw, 60px);
-  font-weight: 500;
-  line-height: 1.1;
-}
-
-.aw-card h4 {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.25;
-  margin-top: 6px;
-}
-
-.aw-card small {
-  display: block;
-  margin-top: 8px;
-  font-size: 10px;
-  font-style: italic;
-  opacity: 0.75;
-}
-
-.aw-card .dl {
-  position: absolute;
-  right: 20px;
-  bottom: 18px;
-  width: 28px;
-  height: 28px;
-}
-
-.aw-card .dl svg {
-  width: 28px;
-  height: 28px;
+#awards .aw-hint svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
   stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
 }
 
-.aw-card .dl:hover svg {
-  animation: bob 0.8s ease infinite;
+#awards .aw-stage {
+  position: relative;
+  margin-top: clamp(32px, 4vw, 52px);
 }
 
-@keyframes bob {
-  50% {
-    transform: translateY(4px);
+#awards .ab-slider.aw-slider {
+  --per: 4;
+  --gap: clamp(18px, 2.2vw, 32px);
+  padding: 10px 0 6px;
+}
+
+#awards .ex-arrow {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 38px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(36, 61, 158, 0.68);
+  border-radius: 2px;
+  transition: background 0.25s, opacity 0.25s;
+}
+
+#awards .ex-arrow svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.8;
+}
+
+#awards .ex-arrow.prev {
+  left: -4px;
+}
+
+#awards .ex-arrow.next {
+  right: -4px;
+}
+
+#awards .ex-arrow:hover:not(:disabled) {
+  background: rgba(36, 61, 158, 0.95);
+}
+
+#awards .ex-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+  pointer-events: none;
+}
+
+#awards .aw-slide-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  color: #fff;
+  text-align: center;
+  transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#awards .aw-slide-card:hover,
+#awards .aw-slide-card:focus-visible {
+  transform: translateY(-5px);
+  outline: none;
+}
+
+#awards .aw-slide-card:focus-visible .aw-pic {
+  outline: 2px solid #27c3e8;
+  outline-offset: 4px;
+}
+
+#awards .aw-pic {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  padding: 6px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(4, 10, 42, 0.38);
+}
+
+#awards .aw-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#awards .aw-slide-card:hover .aw-pic img {
+  transform: scale(1.04);
+}
+
+#awards .aw-zoom {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(14, 26, 88, 0.68);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+#awards .aw-zoom svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: scale(0.85);
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#awards .aw-zoom em {
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+#awards .aw-slide-card:hover .aw-zoom,
+#awards .aw-slide-card:focus-visible .aw-zoom {
+  opacity: 1;
+}
+
+#awards .aw-slide-card:hover .aw-zoom svg,
+#awards .aw-slide-card:focus-visible .aw-zoom svg {
+  transform: scale(1);
+}
+
+#awards .aw-slide-card b {
+  display: block;
+  margin-top: 14px;
+  font-size: clamp(13.5px, 1.05vw, 15.5px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: #fff;
+}
+
+@media (hover: none) {
+  #awards .aw-zoom {
+    inset: auto 8px 8px auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(36, 61, 158, 0.9);
+    opacity: 1;
+  }
+
+  #awards .aw-zoom svg {
+    width: 17px;
+    height: 17px;
+    transform: none;
+  }
+
+  #awards .aw-zoom em {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  #awards .ab-slider.aw-slider {
+    --per: 3;
+    --gap: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  #awards .ab-slider.aw-slider {
+    --per: 2;
+    --gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  #awards .ab-slider.aw-slider {
+    --per: 1;
+    --gap: 14px;
   }
 }
 
@@ -703,10 +850,6 @@
     --gap: 16px;
   }
 
-  .aw-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .ab-tl {
     padding: 0;
   }
@@ -726,10 +869,6 @@
 @media (max-width: 600px) {
   #ehs-slider {
     --per: 1;
-  }
-
-  .aw-grid {
-    grid-template-columns: 1fr;
   }
 
   .ab-mem:nth-child(even) {

@@ -21,7 +21,18 @@ export default function CertificateSlider({
       Approvals:
     </>
   ),
+  showHeading = true,
   items = [],
+  sliderId = "fb",
+  stageClassName = "mf-stage",
+  sliderClassName = "ex-slider",
+  arrowVariant = "ex-arrow",
+  hintText = "Click on a certificate to view it in full",
+  hintClassName = "fb-hint",
+  cardClassName = "fb-card",
+  picClassName = "fb-pic",
+  zoomClassName = "fb-zoom",
+  ariaLabel = "Certificate viewer",
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -41,28 +52,30 @@ export default function CertificateSlider({
 
   return (
     <>
-      <h2>{heading}</h2>
-      <p className="fb-hint">
-        <ZoomIcon />
-        Click on a certificate to view it in full
-      </p>
+      {showHeading && <h2>{heading}</h2>}
+      {hintText && (
+        <p className={hintClassName}>
+          <ZoomIcon />
+          {hintText}
+        </p>
+      )}
 
-      <div className="mf-stage">
-        <HorizontalSlider id="fb" className="ex-slider" arrowVariant="ex-arrow">
+      <div className={stageClassName}>
+        <HorizontalSlider id={sliderId} className={sliderClassName} arrowVariant={arrowVariant}>
           {items.map((item, idx) => (
             <a
               key={`${item.title}-${idx}`}
               href={item.fullSrc || item.src}
-              className="fb-card"
+              className={cardClassName}
               aria-haspopup="dialog"
               onClick={(e) => {
                 e.preventDefault();
                 handleOpen(idx, e.currentTarget);
               }}
             >
-              <span className="fb-pic">
+              <span className={picClassName}>
                 <img src={item.src} alt={item.alt || item.title} draggable={false} />
-                <span className="fb-zoom">
+                <span className={zoomClassName}>
                   <ZoomIcon />
                   <em>Click to view</em>
                 </span>
@@ -79,7 +92,7 @@ export default function CertificateSlider({
         currentIndex={currentIndex}
         onClose={() => setIsOpen(false)}
         onIndexChange={setCurrentIndex}
-        ariaLabel="Certificate viewer"
+        ariaLabel={ariaLabel}
         returnFocusRef={triggerRef}
       />
     </>
