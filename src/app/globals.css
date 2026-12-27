@@ -149,7 +149,7 @@ footer svg,
 .ab-hero .banner-head {
   margin-top: clamp(50px, 8vw, 110px);
   font-size: clamp(32px, 3.9vw, 56px);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.2;
   color: #fff;
 }
@@ -1015,7 +1015,12 @@ footer svg,
     transform: rotate(180deg);
   }
 }
-
+@media (max-width: 600px){
+  .nav-linkedin img {
+    width: 25px;
+    height: 25px;
+  }
+}
 /* ================= STICKY NAVBAR ================= */
 .sticky-nav {
   position: fixed;

@@ -28,14 +28,15 @@ const CORE_VALUES = [
 
 const VALUE_PROPOSITIONS = [
   { src: "proposition/Reduced Construction Time.jpg", title: "Reduced Construction Time" },
-  { src: "proposition/building with steel.jpg", title: "The advantages of building with steel" },
-  { src: "proposition/Carpet Area.jpg", title: "Design Flexibility" },
-  { src: "proposition/Lighter Foundations.jpg", title: "Sustainable & Recyclable" },
-  { src: "proposition/Spans.jpg", title: "Quality & Precision" },
-  { src: "proposition/Integrated service lines.jpg", title: "Integrated service lines" },
-  { src: "proposition/Less labour.jpg", title: "Less labour" },
-  { src: "proposition/Safe construction practice.jpg", title: "Safe construction practice" },
-  { src: "proposition/Highly predictable & reliabl.jpg", title: "Highly predictable & reliable" },
+  //{ src: "proposition/building with steel.jpg", title: "The Advantages of \n\n Building with Steel" },
+  { src: "proposition/Carpet Area.jpg", title: "More Carpet Area" },
+  { src: "proposition/Lighter Foundations.jpg", title: "Lighter Foundations" },
+  { src: "proposition/Spans.jpg", title: "Longer Sapns" },
+  { src: "proposition/Integrated service lines.jpg", title: "Integrated Service Lines" },
+  { src: "proposition/Less labour.jpg", title: "Less Labour" },
+  { src: "proposition/Safe construction practice.jpg", title: "Safe Construction Practice" },
+  { src: "proposition/Highly predictable & reliabl.jpg", title: "Highly Predictable & Reliable" },
+  { src: "proposition/Sustainable.jpg", title: "Sustainable" },
 ];
 
 const TEAM_MEMBERS = [

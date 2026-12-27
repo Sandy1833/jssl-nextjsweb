@@ -264,6 +264,7 @@
 .vp-item h4 {
   position: absolute;
   z-index: 2;
+  text-align: center;
   left: 16px;
   bottom: 18px;
   right: 16px;

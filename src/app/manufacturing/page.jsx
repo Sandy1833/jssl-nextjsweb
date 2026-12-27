@@ -216,7 +216,7 @@ export default function ManufacturingPage() {
       <section className="mf-band" style={{ backgroundImage: "url('/woodworking.jpg')" }}>
         <div className="wrap">
           <ScrollReveal as="h2" system="eh">
-            Process &amp; Equipment:
+            Process &amp; Equipment
           </ScrollReveal>
         </div>
       </section>
