@@ -41,7 +41,7 @@ export default async function ProjectDetailPage({ params }) {
         <div className="pd-head">
           <div>
             <h1 className="pd-title">{project.title}</h1>
-            <p className="pd-subtitle">{project.subtitle || project.location}</p>
+            {project.subtitle && <p className="pd-subtitle">{project.subtitle}</p>}
           </div>
           <Link href={`/projects#${project.category}`} className="pd-back">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -59,6 +59,13 @@ export default async function ProjectDetailPage({ params }) {
           />
 
           <dl className="pd-meta">
+            {project.location && (
+              <div className="pd-row">
+                <dt>Location</dt>
+                <dd>{project.location}</dd>
+              </div>
+            )}
+
             <div className="pd-row">
               <dt>Client</dt>
               <dd>{project.client}</dd>
@@ -74,27 +81,38 @@ export default async function ProjectDetailPage({ params }) {
               <dd>{project.tonnage}</dd>
             </div>
 
-            <div className="pd-row">
-              <dt>Partners</dt>
-              <dd>
-                <ul className="pd-list">
-                  {project.partners.map((partner, idx) => (
-                    <li key={idx}>{partner}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
+            {project.partners && project.partners.length > 0 && (
+              <div className="pd-row">
+                <dt>Partners</dt>
+                <dd>
+                  <ul className="pd-list">
+                    {project.partners.map((partner, idx) => (
+                      <li key={idx}>{partner}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
 
-            <div className="pd-row">
-              <dt>Services</dt>
-              <dd>
-                <ul className="pd-list">
-                  {project.services.map((service, idx) => (
-                    <li key={idx}>{service}</li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
+            {project.services && project.services.length > 0 && (
+              <div className="pd-row">
+                <dt>Services</dt>
+                <dd>
+                  <ul className="pd-list">
+                    {project.services.map((service, idx) => (
+                      <li key={idx}>{service}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
+
+            {project.notes && (
+              <div className="pd-row">
+                <dt>Notes</dt>
+                <dd>{project.notes}</dd>
+              </div>
+            )}
           </dl>
         </div>
       </div>
