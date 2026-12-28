@@ -87,7 +87,7 @@ const MANAGEMENT_TEAM = [
     image: "/images/pic-srinivasa.jpg",
     reverse: false,
     bios: [
-      "Srinivasa Rao has been associated with JSSL since 2010 and currently leads the Estimations and Proposals Division. He coordinates with the design, detailing and plant operations teams to ensure that strategic, business and commercial sales plans remain aligned and are executed effectively.",
+      "Srinivasa Rao has been associated with JSSL since 2010 and currently leads the Estimation and Proposals Division. He coordinates with design, detailing and plant operations teams to ensure that strategic, business and commercial sales plans remain aligned and are executed effectively.",
       "He also oversees cost estimation and the development of technical and commercial proposals for all tenders.",
       "With more than 20 years of experience in estimation and construction planning, Srinivasa has held key roles with Reliance Industries, Larsen and Toubro Limited, Dodsal PTE Limited and Jaiprakash Associates Limited.",
       "He holds a bachelor’s degree in mechanical engineering and a postgraduate degree in piping engineering.",

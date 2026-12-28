@@ -28,10 +28,10 @@ const MEDIA_ARTICLES = [
     pdf: "/newsroom/ManavMitra-18_12_2026.pdf",
   },
   {
-    newspaper: "Mint",
+    newspaper: "PR Coverage - JSSL Juncture Gandhinagar",
     date: "03 December 2025",
     dateTime: "2025-12-03",
-    image: "/newsroom/article-4.jpg",
+    image: "/newsroom/pr-coverage-gandhinagar.png",
     pdf: "/newsroom/PR Coverage - JSSL Juncture Gandhinagar.pdf",
   },
   {
@@ -42,11 +42,32 @@ const MEDIA_ARTICLES = [
     pdf: "/newsroom/WesternTimes.pdf",
   },
   {
-    newspaper: "The Hindu BusinessLine",
+    newspaper: "Business Standard",
     date: "07 October 2025",
-    dateTime: "2025-10-07",
-    image: "/newsroom/article-6.jpg",
-    pdf: "/newsroom/article-6.pdf",
+    dateTime: "2026-12-18",
+    image: "/newsroom/Business_standard_1.5lakhtonnes.jpg",
+    pdf: "/newsroom/1.5 lakh tonnes_BS.pdf",
+  },
+  {
+    newspaper: "Press Trust India",
+    date: "07 October 2025",
+    dateTime: "2026-12-18",
+    image: "/newsroom/press_trust_india1.5lakhtonnes.jpg",
+    pdf: "/newsroom/1.5 lakh tonnes_PTI.pdf",
+  },
+  {
+    newspaper: "News18",
+    date: "07 October 2025",
+    dateTime: "2026-12-18",
+    image: "/newsroom/news181.5lakhtonnes.jpg",
+    pdf: "/newsroom/1.5 lakh tonnes_news18.pdf",
+  },
+  {
+    newspaper: "Economic Times",
+    date: "07 October 2025",
+    dateTime: "2026-12-18",
+    image: "/newsroom/Economic_times1.5lakhtonnes.jpg",
+    pdf: "/newsroom/1.5 lakh tonnes_ET.pdf",
   },
 ];
 

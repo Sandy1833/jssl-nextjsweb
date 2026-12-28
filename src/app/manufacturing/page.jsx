@@ -160,15 +160,18 @@ export default function ManufacturingPage() {
             </Link>
           </ScrollReveal>
           <ScrollReveal as="p" className="mf-p" system="eh" delay={0.1}>
-            Spread across 65 acres in Bellary, Karnataka, JSSL’s manufacturing facility comprises
-            two units with approximately 8,00,000 sq. ft. of covered area and an annual
-            fabrication capacity of 270,000+ tonnes.
+            Spread across 65 acres in Bellary, Karnataka, JSSL’s manufacturing facility comprises two units with approximately 8,00,000 sq. ft. of covered area and an annual fabrication capacity of 175,000+ tonnes.<br/>
+Here, digital engineering meets automated production. NC files generated directly from TEKLA models feed into CNC-controlled machinery, translating design data into accurately fabricated components.<br/>
+A distinctive bogey system moves fabrication lots of approximately 20 MT through assembly, inspection, welding and painting along integrated rail lines. By aligning production with site erection sequences, it reduces material handling and operational time.<br/>
+Qualified, coded welders use automated GMAW, MIG and SAW equipment, supported by trained and certified quality inspectors.<br/>
+The facility also houses an in-house composite metal deck profiling machine and INDISEC, JSSL’s specialised technology for manufacturing plated sections and asymmetrical floor beams, with material thickness capability of up to 100 mm.
+
           </ScrollReveal>
-          <ScrollReveal system="eh" delay={0.15}>
+          {/* <ScrollReveal system="eh" delay={0.15}>
             <Link href="/fabrication" className="mf-more">
               READ MORE
             </Link>
-          </ScrollReveal>
+          </ScrollReveal> */}
         </div>
       </section>
 
@@ -233,14 +236,13 @@ export default function ManufacturingPage() {
             </Link>
           </ScrollReveal>
           <ScrollReveal as="p" className="mf-p" system="eh" delay={0.1}>
-            From TEKLA generated NC data to CNC-controlled processing and automated welding,
-            JSSL’s manufacturing ecosystem connects engineering intent with precision execution.
+            From TEKLA-generated NC data to CNC-controlled processing and automated welding, JSSL’s manufacturing ecosystem connects engineering intent with precision execution. Specialised machinery and integrated production processes enable components to be manufactured in alignment with project specifications and planned erection sequences.
           </ScrollReveal>
-          <ScrollReveal system="eh" delay={0.15}>
+          {/* <ScrollReveal system="eh" delay={0.15}>
             <Link href="/fabrication" className="mf-more">
               READ MORE
             </Link>
-          </ScrollReveal>
+          </ScrollReveal> */}
         </div>
       </section>
 
@@ -267,14 +269,13 @@ export default function ManufacturingPage() {
             </Link>
           </ScrollReveal>
           <ScrollReveal as="p" className="mf-p" system="eh" delay={0.1}>
-            Quality at JSSL is built into the entire project lifecycle, from initial enquiry and
-            design to material procurement, fabrication and erection.
+            Quality at JSSL is built into the entire project lifecycle, from initial enquiry and design to material procurement, fabrication and erection. Defined inspection procedures, qualified personnel and a commitment to continuous improvement underpin a systematic approach to quality assurance and customer requirements.
           </ScrollReveal>
-          <ScrollReveal system="eh" delay={0.15}>
+          {/* <ScrollReveal system="eh" delay={0.15}>
             <Link href="/ehs" className="mf-more">
               READ MORE
             </Link>
-          </ScrollReveal>
+          </ScrollReveal> */}
         </div>
       </section>
 

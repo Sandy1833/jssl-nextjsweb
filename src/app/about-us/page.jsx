@@ -31,7 +31,7 @@ const VALUE_PROPOSITIONS = [
   //{ src: "proposition/building with steel.jpg", title: "The Advantages of \n\n Building with Steel" },
   { src: "proposition/Carpet Area.jpg", title: "More Carpet Area" },
   { src: "proposition/Lighter Foundations.jpg", title: "Lighter Foundations" },
-  { src: "proposition/Spans.jpg", title: "Longer Sapns" },
+  { src: "proposition/Spans.jpg", title: "Longer Spans" },
   { src: "proposition/Integrated service lines.jpg", title: "Integrated Service Lines" },
   { src: "proposition/Less labour.jpg", title: "Less Labour" },
   { src: "proposition/Safe construction practice.jpg", title: "Safe Construction Practice" },
@@ -465,7 +465,7 @@ export default function AboutUsPage() {
       <section
         className="ab-rdso"
         id="rdso"
-        style={{ backgroundImage: "url('/rdso.jpg')" }}
+        style={{ backgroundImage: "url('/RDSO.jpg')" }}
       >
         <div className="wrap">
           <ScrollReveal as="h2" className="ab-h2" system="rv">

@@ -18,7 +18,7 @@ const CSR_SECTIONS = [
     ),
     bullets: [
       "Greater access to quality learning helps students from urban, semi urban and rural communities move forward.",
-      "Teacher capacity building and training strengthen the quality of education delivered in classrooms.",
+      "Teacher capacity building and training strengthens the quality of education delivered in classrooms.",
       "Skill enhancement and vocational training prepare individuals for better employment opportunities.",
     ],
     image: "/education_csr.jpg",
@@ -37,7 +37,7 @@ const CSR_SECTIONS = [
       </>
     ),
     bullets: [
-      "Affordable healthcare and greater awareness encourage informed health seeking behaviour.",
+      "Affordable healthcare and greater awareness encourages informed and proactive healthcare choices.",
       "Focused interventions help address hunger, poverty and malnutrition.",
       "Access to clean water, sanitation and improved living conditions contributes to healthier communities.",
     ],

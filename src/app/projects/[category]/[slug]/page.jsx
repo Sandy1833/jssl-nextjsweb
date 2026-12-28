@@ -109,7 +109,7 @@ export default async function ProjectDetailPage({ params }) {
 
             {project.notes && (
               <div className="pd-row">
-                <dt>Notes</dt>
+                <dt> </dt>
                 <dd>{project.notes}</dd>
               </div>
             )}
