@@ -60,6 +60,10 @@
   transition: padding 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
+.ac-head .wrap {
+  display: block;
+}
+
 .ac-head:focus-visible {
   outline: 2px solid #1ea0e6;
   outline-offset: -4px;
