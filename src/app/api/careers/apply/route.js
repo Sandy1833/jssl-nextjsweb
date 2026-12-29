@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import crypto from "crypto";
 import path from "path";
 import { verifyCaptchaToken } from "@/lib/captcha";
+import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 const ALLOWED_EXTENSIONS = new Set([".pdf", ".doc", ".docx"]);
@@ -11,21 +12,14 @@ const ALLOWED_MIME_TYPES = new Set([
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   "application/octet-stream",
 ]);
+const RESUMES_BUCKET = "resumes";
+const APPLICATIONS_TABLE = "job_applications";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function isValidPhone(phone) {
   const digits = phone.replace(/\D/g, "");
   return digits.length >= 7 && digits.length <= 15;
-}
-
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
 }
 
 function sanitizeFilename(name) {
@@ -116,101 +110,70 @@ export async function POST(request) {
     );
   }
 
-  // SMTP configuration check
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_FROM, CAREERS_TO_EMAIL } = process.env;
-  const missingEnv = [
-    ["SMTP_HOST", SMTP_HOST],
-    ["SMTP_PORT", SMTP_PORT],
-    ["SMTP_USER", SMTP_USER],
-    ["SMTP_PASS", SMTP_PASS],
-    ["CAREERS_TO_EMAIL", CAREERS_TO_EMAIL],
-  ]
-    .filter(([, value]) => !value)
-    .map(([key]) => key);
-
-  if (missingEnv.length > 0) {
+  // Initialize server-only Supabase admin client
+  const supabase = getSupabaseAdmin();
+  if (!supabase) {
     return NextResponse.json(
       {
-        error: `Email delivery is not configured yet. Missing environment variables: ${missingEnv.join(", ")}.`,
+        error:
+          "Application storage is not configured yet. Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY.",
       },
       { status: 503 }
     );
   }
 
-  const port = Number(SMTP_PORT) || 587;
-  const transporter = nodemailer.createTransport({
-    host: SMTP_HOST,
-    port,
-    secure: port === 465,
-    auth: {
-      user: SMTP_USER,
-      pass: SMTP_PASS,
-    },
-  });
-
-  const fileBuffer = Buffer.from(await resume.arrayBuffer());
   const safeFilename = sanitizeFilename(resume.name);
-  const fullName = `${fields.firstName} ${fields.lastName}`;
-  const subject = `Job Application: ${fields.position} - ${fullName}`;
+  const uniqueSuffix = crypto.randomBytes(4).toString("hex");
+  const storagePath = `${Date.now()}-${uniqueSuffix}-${safeFilename}`;
+  const fileBuffer = Buffer.from(await resume.arrayBuffer());
 
-  const textBody = [
-    "New Job Application Received",
-    "----------------------------",
-    `Position: ${fields.position}`,
-    `Name: ${fullName}`,
-    `Organisation: ${fields.organisation}`,
-    `Current Designation: ${fields.currentDesignation}`,
-    `Work Experience: ${fields.workExperience}`,
-    `Phone: ${fields.phone}`,
-    `Email: ${fields.email}`,
-    `Resume Attached: ${safeFilename}`,
-  ].join("\n");
-
-  const htmlBody = `
-    <div style="font-family: Roboto, Arial, sans-serif; color: #222; line-height: 1.5;">
-      <h2 style="color: #243375; margin-bottom: 12px;">New Job Application</h2>
-      <table style="border-collapse: collapse; width: 100%; max-width: 640px;">
-        <tbody>
-          <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: 700;">Position Applying For</td><td style="padding: 8px; border: 1px solid #ddd;">${escapeHtml(fields.position)}</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: 700;">First Name</td><td style="padding: 8px; border: 1px solid #ddd;">${escapeHtml(fields.firstName)}</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: 700;">Last Name</td><td style="padding: 8px; border: 1px solid #ddd;">${escapeHtml(fields.lastName)}</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: 700;">Organisation</td><td style="padding: 8px; border: 1px solid #ddd;">${escapeHtml(fields.organisation)}</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: 700;">Current Designation</td><td style="padding: 8px; border: 1px solid #ddd;">${escapeHtml(fields.currentDesignation)}</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: 700;">Phone</td><td style="padding: 8px; border: 1px solid #ddd;">${escapeHtml(fields.phone)}</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: 700;">Email</td><td style="padding: 8px; border: 1px solid #ddd;">${escapeHtml(fields.email)}</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: 700;">Work Experience</td><td style="padding: 8px; border: 1px solid #ddd;">${escapeHtml(fields.workExperience)}</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: 700;">Resume Attachment</td><td style="padding: 8px; border: 1px solid #ddd;">${escapeHtml(safeFilename)}</td></tr>
-        </tbody>
-      </table>
-    </div>
-  `;
-
-  try {
-    await transporter.sendMail({
-      from: SMTP_FROM || SMTP_USER,
-      to: CAREERS_TO_EMAIL,
-      replyTo: fields.email,
-      subject,
-      text: textBody,
-      html: htmlBody,
-      attachments: [
-        {
-          filename: safeFilename,
-          content: fileBuffer,
-          contentType: resume.type || undefined,
-        },
-      ],
+  // 1. Upload resume to private Supabase Storage bucket
+  const { data: uploadData, error: uploadError } = await supabase.storage
+    .from(RESUMES_BUCKET)
+    .upload(storagePath, fileBuffer, {
+      contentType: resume.type || "application/octet-stream",
+      upsert: false,
     });
 
-    return NextResponse.json({
-      success: true,
-      message: "Thank you! Your application has been submitted successfully.",
-    });
-  } catch (err) {
-    console.error("SMTP sendMail error:", err);
+  if (uploadError) {
+    console.error("Supabase storage upload error:", uploadError);
     return NextResponse.json(
-      { error: "Unable to send your application right now. Please try again later." },
+      { error: "Unable to upload your resume right now. Please try again later." },
       { status: 500 }
     );
   }
+
+  const storedPath = uploadData?.path || storagePath;
+
+  // 2. Insert application record into job_applications table
+  const { error: insertError } = await supabase.from(APPLICATIONS_TABLE).insert({
+    first_name: fields.firstName,
+    last_name: fields.lastName,
+    organisation: fields.organisation,
+    current_designation: fields.currentDesignation,
+    phone: fields.phone,
+    email: fields.email,
+    work_experience: fields.workExperience,
+    position: fields.position,
+    resume_url: storedPath,
+    resume_filename: safeFilename,
+  });
+
+  if (insertError) {
+    console.error("Supabase insert error:", insertError);
+    // Clean up orphaned file if database insert fails
+    await supabase.storage.from(RESUMES_BUCKET).remove([storedPath]);
+    return NextResponse.json(
+      { error: "Unable to save your application right now. Please try again later." },
+      { status: 500 }
+    );
+  }
+
+  return NextResponse.json(
+    {
+      success: true,
+      message: "Thank you! Your application has been submitted successfully.",
+    },
+    { status: 201 }
+  );
 }
