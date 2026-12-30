@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ProjectDetailImage from "@/components/ProjectDetailImage";
+import ProjectImageSlider from "@/components/ProjectImageSlider";
 import { PROJECTS, getCategoryLabel, getProjectBySlug } from "@/data/projects";
+import { getProjectImages } from "@/lib/projectImages";
 import "./project-detail.css";
 
 export function generateStaticParams() {
@@ -34,6 +35,7 @@ export default async function ProjectDetailPage({ params }) {
   }
 
   const categoryLabel = getCategoryLabel(project.category);
+  const projectImages = getProjectImages(project);
 
   return (
     <section className="pd-section">
@@ -52,9 +54,8 @@ export default async function ProjectDetailPage({ params }) {
         </div>
 
         <div className="pd-grid">
-          <ProjectDetailImage
-            src={project.image}
-            alt={project.title}
+          <ProjectImageSlider
+            images={projectImages}
             title={project.title}
           />
 

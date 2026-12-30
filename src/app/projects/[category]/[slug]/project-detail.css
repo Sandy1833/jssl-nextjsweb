@@ -64,36 +64,98 @@
   align-items: start;
 }
 
-/* Left image frame with zoom button */
+/* Left image frame with slider & zoom button */
+.pd-media {
+  width: 100%;
+}
+
 .pd-frame {
   position: relative;
   border: 1px solid #e2e6ef;
   background: #fff;
-  padding: clamp(18px, 2.6vw, 34px);
+  padding: clamp(16px, 2.2vw, 28px);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.pd-img {
+.pd-stage {
+  position: relative;
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 4 / 3;
   max-height: 520px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.pd-slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  pointer-events: none;
+}
+
+.pd-slide-img.is-active {
+  opacity: 1;
 }
 
 .pd-zoom {
   position: absolute;
   right: 0;
   bottom: 0;
+  z-index: 2;
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
   background: #243375;
   color: #fff;
+  border: 0;
+  cursor: pointer;
   transition: background 0.25s;
+}
+
+.pd-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.pd-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #1e293b;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.pd-dot:hover {
+  transform: scale(1.15);
+}
+
+.pd-dot.is-active {
+  background: #111827;
+  border-color: #111827;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-slide-img,
+  .pd-dot {
+    transition: none;
+  }
 }
 
 .pd-zoom:hover,

@@ -271,7 +271,7 @@
 }
 
 .more {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.4px;
   color: var(--blue);
@@ -508,9 +508,9 @@
 
 .lg img {
   display: block;
-  height: 52px;
+  height: 65x;
   width: auto;
-  max-width: 150px;
+  max-width: 165px;
   object-fit: contain;
   border-radius: 4px;
 }
