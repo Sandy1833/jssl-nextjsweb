@@ -267,7 +267,7 @@
   font-size: 14px;
   line-height: 1.5;
   color: #777;
-  margin: 14px 0 30px;
+  margin: 14px 0 10px;
 }
 
 .more {
@@ -589,5 +589,12 @@
 
   .strengths p {
     max-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .strengths{
+    min-height: 640px;
+    align-items: flex-start;
+    padding-top: 40px;
   }
 }

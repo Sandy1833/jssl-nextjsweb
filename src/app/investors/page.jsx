@@ -13,75 +13,87 @@ const ANNUAL_REPORTS = [
     subtitle: "Annual Report",
     alt: "FY 2024-25 Annual Report",
     href: "/investor-reports/annual-reports/annual-report-2024-25.pdf",
+    bgimg: "annual-report2.jpg"
   },
   {
     title: "FY 2023-24",
     subtitle: "Annual Report",
     alt: "FY 2023-24 Annual Report",
     href: "/investor-reports/annual-reports/annual-report-2023-24.pdf",
+    bgimg: "annual-report3.jpg"
   },
   {
     title: "FY 2022-23",
     subtitle: "Annual Report",
     alt: "FY 2022-23 Annual Report",
     href: "/investor-reports/annual-reports/annual-report-2022-23.pdf",
+    bgimg: "annual-report1.jpg"
   },
   {
     title: "FY 2022-23",
     subtitle: "Annual Return",
     alt: "FY 2022-23 Annual Return",
     href: "/investor-reports/annual-reports/annual-return-2022-23.pdf",
+    bgimg: "annual-report4.jpg"
   },
   {
     title: "FY 2021-22",
     subtitle: "Annual Report",
     alt: "FY 2021-22 Annual Report",
     href: "/investor-reports/annual-reports/annual-report-2021-22.pdf",
+    bgimg: "annual-report3.jpg"
   },
   {
     title: "FY 2021-22",
     subtitle: "Annual Return",
     alt: "FY 2021-22 Annual Return",
     href: "/investor-reports/annual-reports/annual-return-2021-22.pdf",
+    bgimg: "annual-report1.jpg"
   },
   {
     title: "Financial Results Snapshot",
     subtitle: "Financial Results",
     alt: "Financial Results Snapshot",
     href: "/investor-reports/annual-reports/financial-results-snapshot.pdf",
+    bgimg: "annual-report2.jpg"
   },
 ];
 
 const GENERAL_MEETING_NOTICES = [
   {
     title: "FY 2025-26",
-    subtitle: "AGM Notice",
+    subtitle: "General Meeting Notice",
     alt: "FY 2025-26 AGM Notice",
     href: "/investor-reports/general-meeting-notices/general-meeting-notice-2025-26.pdf",
+    bgimg: "general-meeting1.jpg"
   },
   {
     title: "FY 2024-25",
-    subtitle: "AGM Notice",
+    subtitle: "General Meeting Notice",
     alt: "FY 2024-25 AGM Notice",
     href: "/investor-reports/general-meeting-notices/general-meeting-notice-2024-25.pdf",
+    bgimg: "general-meeting2.jpg"
   },
   {
     title: "FY 2023-24",
-    subtitle: "AGM Notice",
+    subtitle: "General Meeting Notice",
     alt: "FY 2023-24 AGM Notice",
     href: "/investor-reports/general-meeting-notices/general-meeting-notice-for-the-fy-2023-24.pdf",
+    bgimg: "general-meeting3.jpg"
   },
   {
     title: "FY 2022-23",
-    subtitle: "AGM Notice",
+    subtitle: "General Meeting Notice",
     alt: "FY 2022-23 AGM Notice",
     href: "/investor-reports/general-meeting-notices/general-meeting-notice-for-the-fy-2022-23.pdf",
+    bgimg: "general-meeting4.jpg"
   },
   {
     title: "FY 2021-22",
-    subtitle: "AGM Notice",
+    subtitle: "General Meeting Notice",
     alt: "FY 2021-22 AGM Notice",
     href: "/investor-reports/general-meeting-notices/general-meeting-notice-for-the-fy-2021-22.pdf",
+    bgimg: "general-meeting1.jpg"
   },
 ];
 
@@ -91,24 +103,28 @@ const OTHER_REPORTS = [
     subtitle: "Report",
     alt: "CSR - Committee Composition & Approved Projects",
     href: "/investor-reports/other-reports/csr-committee-composition-approved-projects.pdf",
+    bgimg: "/CSR - Committee Composition & Approved Projects.jpg"
   },
   {
     title: "Remuneration Policy",
     subtitle: "Policy",
     alt: "Remuneration Policy",
     href: "/investor-reports/other-reports/remuneration-policy.pdf",
+    bgimg: "/Remuneration Policy.jpg"
   },
   {
     title: "Whistle Blower / Vigil Mechanism Policy",
     subtitle: "Policy",
     alt: "Whistle Blower / Vigil Mechanism Policy",
     href: "/investor-reports/other-reports/whistle-blower-policy.pdf",
+    bgimg: "/Whistle Blower  Vigil Mechanism Policy.jpg"
   },
   {
     title: "Evidence of Cessation",
     subtitle: "Policy",
     alt: "Evidence of Cessation",
     href: "/investor-reports/other-reports/evidence-of-cessation.pdf",
+    bgimg: "/Evidence of Cessation.jpg"
   },
 ];
 
@@ -133,7 +149,8 @@ function ReportSlider({ id, items }) {
             className="iv-card"
           >
             <span className="iv-cover">
-              <img loading="lazy" src="/anniual_report1.jpg" alt={item.alt} />
+              <img loading="lazy" src={`investor-reports/${item.bgimg}`} alt={item.alt} />
+
               <span className="iv-ov">
                 <DownloadIcon />
                 VIEW REPORT

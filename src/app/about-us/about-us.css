@@ -1031,3 +1031,12 @@
     --per: 1;
   }
 }
+
+@media (max-width: 600px) {
+  .ab-intro{
+    min-height: min(700px, 170vw);
+  }
+  .ab-intro:before{
+    background: linear-gradient(139deg, #fffffff5 0 42%, #fff0 78%);
+  }
+}
