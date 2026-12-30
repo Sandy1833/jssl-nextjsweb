@@ -1020,6 +1020,9 @@ footer svg,
     width: 25px;
     height: 25px;
   }
+  .ab-hero {
+    min-height: min(700px, 60vh);
+  }
 }
 /* ================= STICKY NAVBAR ================= */
 .sticky-nav {

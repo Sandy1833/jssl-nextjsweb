@@ -119,7 +119,7 @@ export default function HomePage() {
           </ScrollReveal>
           <ScrollReveal as="p" system="hm" delay={0.25} cleanupAfterReveal>
             From ambitious buildings to complex industrial facilities,
-            <br />
+            
             discover what we bring to life.
           </ScrollReveal>
         </div>
