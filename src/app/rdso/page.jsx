@@ -38,16 +38,16 @@ export default function RdsoPage() {
         className="ab-hero"
         style={{
           backgroundImage:
-            "linear-gradient(180deg, rgba(10, 22, 71, 0.25) 0%, rgba(10, 22, 71, 0.92) 100%), url('/rdso.jpg')",
+            "radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.8) 0%, rgba(220, 235, 255, 0.55) 30%, rgba(10, 22, 71, 0) 70%), linear-gradient(105deg, rgba(20, 50, 120, 0.6) 0%, rgba(10, 25, 75, 0.4) 40%, rgba(6, 15, 50, 0.75) 100%), url('/RDSO.jpg')",
         }}
       >
         <div className="wrap">
-          <h1 className="banner-head">
+          <h1 className="banner-head" style={{ color: "var(--blue)" }}>
             Vendor Approval
             <br />
             RDSO
           </h1>
-          <p className="banner-p">
+          <p className="banner-p" style={{ color: "var(--blue)" }}>
             Approved fabrication facility details, certifications, testing capabilities, and
             compliance records.
           </p>
