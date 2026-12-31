@@ -115,7 +115,7 @@ export default function ManufacturingPage() {
         className="ab-hero"
         style={{
           backgroundImage:
-            "linear-gradient(95deg, rgba(242, 245, 250, 0.96) 0%, rgba(242, 245, 250, 0.88) 32%, rgba(242, 245, 250, 0.35) 60%, rgba(242, 245, 250, 0) 85%), url('/industrial-factory.jpg')",
+            "radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.8) 0%, rgba(220, 235, 255, 0.5) 30%, rgba(10, 22, 71, 0) 70%), linear-gradient(105deg, rgba(20, 50, 120, 0.6) 0%, rgba(10, 25, 75, 0.4) 40%, rgba(6, 15, 50, 0.75) 100%), url('/industrial-factory.jpg')",
         }}
       >
         <div className="wrap">

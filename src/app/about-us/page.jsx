@@ -205,7 +205,7 @@ export default function AboutUsPage() {
         style={{ backgroundImage: "url('/About us_banner.jpg')" }}
       >
         <div className="wrap">
-          <h1 className="banner-head">
+          <h1 className="banner-head banner-head-about-us">
             Two strengths.
             <br />
             One structural steel leader.

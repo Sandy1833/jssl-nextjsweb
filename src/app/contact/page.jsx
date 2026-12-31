@@ -94,7 +94,7 @@ export default function ContactPage() {
         className="ab-hero"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 12% 16%, rgba(235, 240, 250, 0.95) 0%, rgba(215, 224, 242, 0.65) 18%, rgba(26, 46, 118, 0) 42%), linear-gradient(125deg, rgba(64, 86, 158, 0.88) 0%, rgba(24, 43, 114, 0.85) 55%, rgba(10, 22, 71, 0.94) 100%), url('/contact_banner.jpg')",
+            "radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.8) 0%, rgba(220, 235, 255, 0.4) 30%, rgba(10, 22, 71, 0) 70%), linear-gradient(105deg, rgba(20, 50, 120, 0.6) 0%, rgba(10, 25, 75, 0.4) 40%, rgba(6, 15, 50, 0.75) 100%), url('/contact_banner.jpg')",
         }}
       >
         <div className="wrap">

@@ -82,12 +82,12 @@ export default function ErectionPage() {
         className="ab-hero"
         style={{
           backgroundImage:
-            "linear-gradient(180deg, rgba(10, 22, 71, 0.2) 0%, rgba(10, 22, 71, 0.95) 100%), url('/erection_banner.jpg')",
+            "radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.8) 0%, rgba(220, 235, 255, 0.4) 30%, rgba(10, 22, 71, 0) 70%), linear-gradient(105deg, rgba(20, 50, 120, 0.6) 0%, rgba(10, 25, 75, 0.4) 40%, rgba(6, 15, 50, 0.75) 100%), url('/erection_banner.jpg')",
         }}
       >
         <div className="wrap">
-          <h1 className="banner-head">Erection</h1>
-          <p className="banner-p">Precision Planned into Every Lift</p>
+          <h1 className="banner-head" style={{ color: "var(--blue)" }}>Erection</h1>
+          <p className="banner-p" style={{ color: "var(--blue)" }}>Precision Planned into Every Lift</p>
         </div>
       </header>
 
