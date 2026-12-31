@@ -102,12 +102,12 @@ export default function ManagementPage() {
         className="ab-hero"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.8) 0%, rgba(220, 235, 255, 0.4) 30%, rgba(10, 22, 71, 0) 70%), linear-gradient(105deg, rgba(20, 50, 120, 0.6) 0%, rgba(10, 25, 75, 0.4) 40%, rgba(6, 15, 50, 0.75) 100%), url('/Management Team banner.jpg')",
+            "radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.8) 0%, rgba(220, 235, 255, 0.6) 30%, rgba(10, 22, 71, 0) 70%), linear-gradient(105deg, rgba(20, 50, 120, 0.6) 0%, rgba(10, 25, 75, 0.4) 40%, rgba(6, 15, 50, 0.75) 100%), url('/Management Team banner.jpg')",
         }}
       >
         <div className="wrap">
           <h1 className="banner-head banner-head-management" style={{ color: "var(--blue)" }}>Management Team</h1>
-          <p className="banner-p banner-p-management" >
+          <p className="banner-p banner-p-management" style={{ color: "var(--blue)" }}>
             JSSL’s leadership brings together extensive experience across steel, construction,
             engineering, finance, strategy, project delivery and people management. Their collective
             expertise guides the company’s growth and strengthens its ability to deliver complex
